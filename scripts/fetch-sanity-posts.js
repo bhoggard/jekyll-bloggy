@@ -14,7 +14,9 @@ async function main() {
     projectId: SANITY_PROJECT_ID,
     dataset: SANITY_DATASET,
     apiVersion: '2024-01-01',
-    useCdn: true,
+    // Skip the API CDN: a build kicked off by a publish webhook can start
+    // seconds after the edit, before the CDN cache has the new version.
+    useCdn: false,
     perspective: 'published',
   })
 
