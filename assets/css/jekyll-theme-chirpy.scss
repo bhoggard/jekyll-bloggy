@@ -59,9 +59,15 @@ main h1 {
    default (position:relative; left:50%; transform:translateX(-50%)) unless
    the markdown opts out with a .normal/.left/.right class. Our migrated
    posts never set those classes, so every image was centering by default;
-   restore the un-centered (left-aligned) static position instead. */
+   restore the un-centered (left-aligned) position instead.
+   Keep position:relative (with no offset, it renders exactly like static):
+   the .shimmer loading placeholder on these same links needs a positioned
+   wrapper to clip its animated ::before. With position:static the sweep
+   is sized to the whole content column and slides past the viewport edge,
+   toggling a horizontal scrollbar every 1.3s -- which resizes the fixed
+   sidebar and makes it jump up and down. */
 main p > a.popup:not(.normal):not(.left):not(.right) {
-  position: static;
+  position: relative;
   left: auto;
   transform: none;
 }
